@@ -30,10 +30,12 @@
  * `measured` outside `band` is a real change to the bench and must be
  * investigated, not re-recorded.
  *
- * The strongest claim here is not any single band — it is `COST_RATIO_FLOOR`.
- * Absolute trace counts depend on the noise level, which is a dial. The RATIO
- * between breaking the unprotected implementation and breaking the masked one
- * at second order is the thesis: masking is a price, not a wall.
+ * The strongest regression signal for this exact fixture is
+ * `COST_RATIO_FLOOR`. Both absolute trace counts and their ratio depend on the
+ * leakage function, noise, seed, aligned sample pair and checkpoint schedule.
+ * The ratio is useful inside this pinned comparison; it is not a hardware
+ * estimate or an invariant of masking. The transferable lesson is qualitative:
+ * masking can raise an attack's price without becoming a wall.
  */
 import { hexToBytes } from '../aes/aes';
 import { geometricCheckpoints } from '../attack/ttd';

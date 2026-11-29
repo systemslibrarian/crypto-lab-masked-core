@@ -38,6 +38,7 @@ test('exact distribution lesson exposes the blind summaries and preserves its co
   await expect(page.locator('#moments-b li').nth(1)).toContainText('50.000%');
   await expect(page.locator('#moments-decision')).toContainText('Matching summary, different distributions');
   await expect(page.locator('#moments-decision')).toContainText('distance = 1.000000');
+  await expect(page.locator('#moments-explanation')).toContainText('first three moments match while the fourth exposes');
   for (const k of ['1', '2', '3']) {
     await page.selectOption('#moments-statistic', k);
     await expect(page.locator('#moments-decision')).toContainText('Matching summary');
@@ -50,6 +51,8 @@ test('exact distribution lesson exposes the blind summaries and preserves its co
   await expect(page.locator('#moments-decision')).not.toContainText('distance = 1.000000');
   await page.selectOption('#moments-comparison', '0');
   await expect(page.locator('#moments-decision')).toContainText('Same-distribution control');
+  await expect(page.locator('#moments-explanation')).toContainText('complete distributions and every raw moment are identical');
+  await expect(page.locator('#moments-explanation')).not.toContainText('first three moments match while the fourth exposes');
   expect(await page.locator('#moments-a li').allTextContents()).toEqual(await page.locator('#moments-b li').allTextContents());
   await page.getByRole('button', { name: 'Reset comparison' }).click();
   await expect(page.locator('#moments-comparison')).toHaveValue('1');
@@ -656,6 +659,17 @@ test.describe('Scope — the honesty the rest of the page depends on', () => {
     await expect(panel).toContainText('correctness, non-completeness, and uniformity or re-masking');
     await expect(panel).not.toContainText('What transfers is the shape');
     await expect(panel).not.toContainText('a glitch has nothing to recombine');
+  });
+
+  test('pairs non-detection with the later model-based AES finding without overclaiming either', async ({ page }) => {
+    await open(page, /Scope/);
+    const evidence = page.locator('#aes-evaluation-evidence');
+    await expect(evidence).toContainText('no leakage detected');
+    await expect(evidence).toContainText('50 million physical traces');
+    await expect(evidence).toContainText('not proof that leakage is absent');
+    await expect(evidence).toContainText('PROLEAD');
+    await expect(evidence).toContainText('model-based leakage detection, not demonstrated physical key recovery');
+    await expect(evidence).toContainText('first-order TVLA non-detection supports only that tested order and setup');
   });
 
   test('the two failures are kept apart as separate claims', async ({ page }) => {

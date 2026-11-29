@@ -16,6 +16,7 @@ export function renderMomentComparison(root: HTMLElement): void {
   const plots = el('div', { class: 'grid', id: 'moments-plots' });
   const summaries = el('div', { id: 'moments-summary' });
   const decision = el('div', { id: 'moments-decision' });
+  const explanation = el('p', { id: 'moments-explanation' });
 
   function histogram(d: Distribution, label: string, id: string): HTMLElement {
     const rows = d.values.map((value, i) => el('li', {},
@@ -52,6 +53,9 @@ export function renderMomentComparison(root: HTMLElement): void {
         left === right ? 'This statistic hides a population difference visible in the histograms. Matching it does not establish secrecy.' :
           'A population difference is visible in this statistic; that alone is not an AES key recovery.',
     ]));
+    explanation.textContent = distance === 0
+      ? 'Both groups use secret 0 in this control, so their complete distributions and every raw moment are identical. The fourth moment distinguishes the default secret-0-versus-secret-1 comparison; it cannot distinguish a population from itself.'
+      : 'A raw moment of order k averages L raised to power k. For this secret-0-versus-secret-1 comparison, the first three moments match while the fourth exposes the population difference. With finite measurements a test may miss a difference: report “not detected,” not “secure.” This is not fixed-versus-random TVLA.';
   }
   for (const control of [comparison, noise, statistic]) control.addEventListener('change', render);
   const reset = el('button', { type: 'button', text: 'Reset comparison' });
@@ -68,8 +72,7 @@ export function renderMomentComparison(root: HTMLElement): void {
     el('p', { class: 'note' }, 'Every probability is exhaustively calculated. Noise adds the sum of independent fair bits minus half their count; ' +
       'it is discrete, not Gaussian. There is no sample budget, p-value, finite-trace detection claim or hardware measurement here. ' +
       'Adding this noise is not a recommended hardware defense. The same-secret control should remain identical at every noise setting.'),
-    el('p', {}, 'A raw moment of order k averages L raised to power k. The first three match here; the fourth exposes the difference. ' +
-      'With finite measurements a test may miss a difference: report “not detected,” not “secure.” This comparison is secret 0 versus secret 1, not fixed-versus-random TVLA.'),
+    explanation,
     el('p', { class: 'note' }, 'Research credit: Thorben Moos, ',
       el('a', { href: 'https://doi.org/10.13154/tches.v2019.i3.202-232', text: 'Static Power SCA of Sub-100 nm CMOS ASICs and the Insecurity of Masking Schemes in Low-Noise Environments' }),
       ' (TCHES 2019), pp. 216–221. The paper shows that a moment-based t-test can report a false negative, and motivates comparing full distributions rather than a single moment. ' +

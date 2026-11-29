@@ -134,6 +134,45 @@ export function renderScope(root: HTMLElement): void {
     ),
     el(
       'div',
+      { class: 'card', id: 'aes-evaluation-evidence' },
+      el('h3', { text: 'One design, two evaluation models, one careful conclusion' }),
+      el(
+        'p',
+        {},
+        el('a', {
+          href: 'https://eprint.iacr.org/2018/865',
+          text: 'De Meyer, Reparaz and Bilgin, Multiplicative Masking for AES in Hardware (TCHES 2018)',
+        }),
+        ' reported no leakage detected for their first-order implementation under the tested univariate evaluation, ' +
+          'and no univariate or bivariate leakage detected for their second-order implementation, with up to ' +
+          '50 million physical traces. That is non-detection in the stated setup, not proof that leakage is absent.'
+      ),
+      el(
+        'p',
+        {},
+        el('a', {
+          href: 'https://eprint.iacr.org/2025/733',
+          text: 'Rahimi and Moradi, One More Motivation to Use Evaluation Tools (DATE 2025)',
+        }),
+        ' later evaluated the same design at synthesized gate level with PROLEAD and reported first- and ' +
+          'second-order dependencies caused by its Kronecker-delta randomness optimization under glitch- and ' +
+          'transition-extended probing models. That is model-based leakage detection, not demonstrated physical ' +
+          'key recovery. The paired results show why empirical tests, formal arguments and implementation-level ' +
+          'evaluation are complementary rather than interchangeable.'
+      ),
+      el(
+        'p',
+        { class: 'note' },
+        el('a', {
+          href: 'https://eprint.iacr.org/2020/1202',
+          text: 'Fei et al.’s masked WAGE evaluation',
+        }),
+        ' gives the same boundary from another construction: its reported first-order TVLA non-detection supports ' +
+          'only that tested order and setup; the paper leaves higher-order physical experiments as future work.'
+      )
+    ),
+    el(
+      'div',
       { class: 'card', id: 'hqc-hardware-evidence' },
       el('h3', { text: 'A negative leakage test is not a security guarantee' }),
       el(

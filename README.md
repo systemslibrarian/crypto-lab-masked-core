@@ -172,6 +172,22 @@ countermeasure stops protecting anything.
   recombine shares the probing model treats as separate; imperfect randomness short of a
   frozen mask; and masking orders above one.
 
+- **Direct AES evidence shows why the model qualifier matters.** De Meyer, Reparaz and
+  Bilgin's [2018 multiplicative-masking design](https://eprint.iacr.org/2018/865) reported
+  no leakage detected in its tested univariate first-order and univariate/bivariate
+  second-order evaluations with up to 50 million physical traces. Rahimi and Moradi's
+  [2025 follow-up](https://eprint.iacr.org/2025/733) evaluated the same design at synthesized
+  gate level with PROLEAD and reported first- and second-order dependencies from its
+  Kronecker-delta randomness optimization under glitch- and transition-extended probing
+  models. The first result is scoped non-detection, not proof of absence; the second is
+  model-based leakage detection, not demonstrated physical key recovery. Together they show
+  why formal arguments, physical tests and representation-level evaluation are complementary.
+
+- **A passed order is not every order.** Fei et al.'s
+  [masked WAGE evaluation](https://eprint.iacr.org/2020/1202) reports first-order TVLA
+  non-detection for its tested setup and leaves higher-order physical experiments as future
+  work. That result supports the tested order and setup, not a blanket higher-order claim.
+
 - **A negative leakage test is not a security guarantee.** [Buschkowski, Höher and Güneysu, *Sparse Secrets, Dense Problems*, ePrint 2026/2509 (17 October 2026; preprint)](https://eprint.iacr.org/2026/2509) report a profiled horizontal attack on a masked HQC FPGA multiplier. With 200 traces it locates secret nonzero positions within ±8 places, despite TVLA (test-vector leakage assessment) detecting no leakage after 10 million traces. This approximate position recovery does not establish complete key recovery or a mathematical break of HQC. The authors also add hiding countermeasures. The Scope tab links this example to the model's limitations: it requires profiled hardware measurements, while this AES lab uses simulated traces and does not implement HQC, reproduce the FPGA attack, or establish hardware resistance.
 
 ## Real-World Usage

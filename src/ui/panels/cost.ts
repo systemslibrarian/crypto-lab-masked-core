@@ -278,7 +278,7 @@ export function renderCost(root: HTMLElement): void {
 
   replace(
     root,
-    el('h2', { text: 'What masking costs an attacker' }),
+    el('h2', { text: 'What this fixture costs its modeled attacker' }),
     el(
       'p',
       { class: 'lede' },
@@ -286,7 +286,7 @@ export function renderCost(root: HTMLElement): void {
         'that sentence: the trace count at which each attack first ranks the real key byte first and ' +
         'keeps it there, measured on a fixed seed against a fixed checkpoint schedule.'
     ),
-    verdict('alarm', `Second order costs about ${Math.round(ratio)} times the unprotected baseline.`, [
+    verdict('alarm', `In this fixture, second order costs about ${Math.round(ratio)} times the unprotected baseline.`, [
       `${num(baseline.measured)} traces against plain AES-128; ${num(second.measured)} traces against the ` +
         `masked implementation once the known, perfectly aligned output-mask and masked-output samples ` +
         `are combined. That multiplier belongs to this leakage function, noise, seed and checkpoint ` +
