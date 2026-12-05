@@ -1,7 +1,7 @@
 # Masked Core
 
 **Correlation power analysis pulls an AES-128 key byte out of a few hundred simulated
-traces. First-order Boolean masking flattens the same attack to nothing. Then a
+traces. In the finite seeded first-order trial, Boolean masking leaves the modeled byte unresolved. Then a
 second-order combining function pulls the same byte back out.** Masking is a price, not a
 wall — and this lab measures the price.
 
@@ -86,8 +86,9 @@ disclosures so a newcomer can skip them and an expert can check them.
    ciphertext stays perfectly correct — correctness is not the tell.
 3. **The bench (Acts 1–3)** — one attack, three protections, three distinguishers, and a
    switch you can flip. *Act 1*: first-order CPA against plain AES-128 recovers key byte 0
-   in a couple of hundred traces. *Act 2*: **the same attack**, with masking on, never
-   converges however many traces you give it. *Act 3*: combine the mask register with the
+   in a couple of hundred traces. *Act 2*: the same first-order method, with masking on, leaves the byte unresolved
+   over the fixture’s finite trace schedule. The displayed rank is a result for the simulator,
+   seed, and trace budget. *Act 3*: combine the mask register with the
    masked S-box output using the centred product and the key comes back — with the negative
    sign identity 2 predicts. Every control stays live afterwards, so you can pair the wrong
    samples, attack an idle cycle, or feed it a malformed key and watch it refuse.
