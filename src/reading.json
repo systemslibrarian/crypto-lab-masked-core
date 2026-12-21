@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.1007/978-3-540-45146-4_27",
+    "citation": "Yuval Ishai, Amit Sahai, David Wagner. Private Circuits: Securing Hardware against Probing Attacks. Advances in Cryptology — CRYPTO 2003, 2003, pp. 463-481.",
+    "catalogId": "CL14445",
+    "checkedUtc": "2026-12-21",
+    "label": "Private-circuit countermeasure construction",
+    "note": "The original ISW countermeasure and circuit-protection reference."
+  },
+  {
+    "label": "AES specification",
+    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining block-cipher standard for the masked computation."
+  }
+]

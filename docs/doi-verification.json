@@ -1,0 +1,48 @@
+{
+  "checkedUtc": "2026-12-21T14:12:43.120192+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1007/978-3-540-45146-4_27",
+      "crossrefDoi": "10.1007/978-3-540-45146-4_27",
+      "title": "Private Circuits: Securing Hardware against Probing Attacks",
+      "authors": [
+        "Yuval Ishai",
+        "Amit Sahai",
+        "David Wagner"
+      ],
+      "year": 2003,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2003
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Advances in Cryptology — CRYPTO 2003",
+      "crossrefPages": "463-481",
+      "officialSource": "https://doi.org/10.1007/978-3-540-45146-4_27",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-540-45146-4_27",
+      "catalogId": "CL14445",
+      "catalogRowAtCheck": 38512,
+      "citation": "Yuval Ishai, Amit Sahai, David Wagner. Private Circuits: Securing Hardware against Probing Attacks. Advances in Cryptology — CRYPTO 2003, 2003, pp. 463-481."
+    },
+    {
+      "catalogId": "CL11485",
+      "catalogRowAtCheck": 35051,
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "crossrefDoi": "10.6028/nist.fips.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2023",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
+      "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    }
+  ]
+}
