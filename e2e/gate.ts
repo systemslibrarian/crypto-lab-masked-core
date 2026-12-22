@@ -271,7 +271,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   // Seed the WRONG theme on purpose; the head script must overwrite it.
-  await page.addInitScript(() => localStorage.setItem('theme', 'light'));
+  await page.addInitScript(() => {
+    // The Challenge runs Python in a sandboxed frame without storage. Only the page has a theme.
+    if (window.top !== window) return;
+    localStorage.setItem('theme', 'light');
+  });
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -290,7 +294,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // ── The page really rendered ────────────────────────────────────────────
   await expect(page.locator('main')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.getByRole('tab')).toHaveCount(6);
+  await expect(page.getByRole('tab')).toHaveCount(7);
 
   // The shared skip link points at an id that exists. axe's skip-link rule is
   // best-practice, not WCAG-tagged, so `withTags` never runs it — a skip link
@@ -318,11 +322,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
     'the model statement must not live inside a tab panel'
   ).toBe(true);
 
-  // ── The arrival state: The split, rendered; five panels unrendered ──────
+  // ── The arrival state: The split, rendered; six panels unrendered ───────
   await expect(page.locator('#panel-split .verdict-pass')).toContainText('Identical');
   await expect(page.locator('#panel-split canvas')).toHaveCount(2);
   await expect(page.locator('#split-shares')).toContainText('0x41');
-  for (const id of ['construction', 'bench', 'frozen', 'cost', 'scope']) {
+  for (const id of ['construction', 'bench', 'frozen', 'cost', 'scope', 'challenge']) {
     await expect(page.locator(`#panel-${id}`)).toBeHidden();
     await expect(page.locator(`#panel-${id}`)).toBeEmpty();
   }
@@ -765,11 +769,11 @@ async function runAndWait(page: Page, statusId: string, button: RegExp): Promise
  * Five things shape this drive:
  *
  *  - THE ARRIVAL STATE IS SCANNED FIRST, exactly as a reader gets it: The
- *    split active with both charts drawn, five panels hidden and UNRENDERED,
+ *    split active with both charts drawn, six panels hidden and UNRENDERED,
  *    every disclosure shut.
  *
  *  - EVERY PANEL IS RENDERED LAZILY, so a tab that is never clicked is a panel
- *    that is never even IN the DOM. Each of the six is activated through its
+ *    that is never even IN the DOM. Each of the seven is activated through its
  *    real tab button and scanned in its own driven states.
  *
  *  - EVERY VERDICT TONE IS REACHED. This lab paints four — `pass` when a
@@ -802,7 +806,7 @@ async function runAndWait(page: Page, statusId: string, button: RegExp): Promise
 export async function driveAllStates(page: Page, theme: string): Promise<void> {
   const scanAt = (s: string): Promise<void> => scan(page, `${theme} / ${s}`);
 
-  await scanAt('arrival: The split rendered, five panels unrendered, disclosures shut');
+  await scanAt('arrival: The split rendered, six panels unrendered, disclosures shut');
 
   // ── The shared skip link, focused ───────────────────────────────────────
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur?.());
@@ -1010,4 +1014,23 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await page.getByRole('tab', { name: /The bench/ }).focus();
   await scanAt('the active tab focused');
+
+  // ── Challenge ───────────────────────────────────────────────────────────
+  // Every folded part open, once with a finished batch and once with a run
+  // that stopped on an error.
+  await openTab(page, /^Challenge$/, '#panel-challenge');
+  await scanAt('Challenge: arrival — the starter loaded, nothing run');
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge: ten games won by the worked attack, every disclosure open');
+
+  await page
+    .locator('#student-code')
+    .fill('def recover(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: a run that stopped on an error');
 }

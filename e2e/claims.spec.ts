@@ -117,7 +117,7 @@ test.describe('the page renders what it claims to render', () => {
     await expect(page.locator('.scripture-footer p')).toHaveText(
       'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31'
     );
-    await expect(page.getByRole('tab')).toHaveCount(6);
+    await expect(page.getByRole('tab')).toHaveCount(7);
   });
 
   test('the leakage model is stated persistently, not only in the Scope tab', async ({ page }) => {

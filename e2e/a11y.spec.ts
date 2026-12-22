@@ -13,7 +13,7 @@ import {
  * WCAG A/AA regression gate.
  *
  * The lab is driven along everything it teaches: the arrival state, where The
- * split has drawn both its charts and the other five tabpanels are hidden and
+ * split has drawn both its charts and the other six tabpanels are hidden and
  * UNRENDERED; the shared skip link focused; the split's balanced and all-ones
  * secrets, which are the two renderings the frozen-mask trap depends on; the
  * masked construction on a fresh mask, on a frozen one, and on a second
@@ -26,7 +26,8 @@ import {
  * constant, and on the retired state between two measurements; the Cost tab
  * reproducing both a disclosure claim and a negative one; the Scope tab; every
  * disclosure opened through its own `<summary>`; three hover states and three
- * focus rings. Every one of those states is scanned, at desktop and phone
+ * focus rings; the Challenge on arrival, with a finished run and with a run
+ * that stopped on an error. Every one of those states is scanned, at desktop and phone
  * width.
  *
  * See `gate.ts` for why nothing is injected into the page, why no panel is

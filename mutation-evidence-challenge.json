@@ -1,0 +1,472 @@
+{
+  "recordedAt": "2026-12-22T12:35:44.404Z",
+  "testFile": "src/challenge/masked-traces.test.ts",
+  "sourceSha256": "57f07502693b3c4e4fe2b774ae6d855e08a107c060a3fbccd73452a59bf65670",
+  "baselineArtifactSha256": "df9662dac46414ac7215bea7495f8addeb583ebe4e7f0852ba7902cc7fbfa1ae",
+  "restoredArtifactSha256": "df9662dac46414ac7215bea7495f8addeb583ebe4e7f0852ba7902cc7fbfa1ae",
+  "mutations": [
+    {
+      "name": "key byte 0 is always right",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "c3949766eed6faad77bfbcb0a7d9e1aa6d4422ccbf098dad932ef9e7b08ff1cb",
+      "failedTest": "needs both key bytes, each on its own"
+    },
+    {
+      "name": "key byte 1 is always right",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "b16fe15d555863973a4744f8fcd00143bf280f2bc7cdf4a11c15977827f93fbc",
+      "failedTest": "needs both key bytes, each on its own"
+    },
+    {
+      "name": "key byte 1 is compared with key byte 0",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "5c43d5d194fb311c8b1bae72535b5ea595ad978ea0748968b3d72319375d9c6e",
+      "failedTest": "needs both key bytes, each on its own"
+    },
+    {
+      "name": "only the high half of key byte 0 is compared",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "25f06315c0becb57d1c44dfd9f66ec17e450b440f87b4c14056592d5deae4e35",
+      "failedTest": "needs both key bytes, each on its own"
+    },
+    {
+      "name": "only the high half of key byte 1 is compared",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "1fb74a186eba490d04165537710d858c91beee7f61aecbe13bdeaea71919b80b",
+      "failedTest": "needs both key bytes, each on its own"
+    },
+    {
+      "name": "key byte 0 is compared with the second byte of the answer",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "28f121cb3f5f4306105eabc6dc99dac14d61908b2067a03ba5271418b3eca129",
+      "failedTest": "needs both key bytes, each on its own"
+    },
+    {
+      "name": "one right byte is enough",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "f91d7a8c5c5da5c81649ce26f74cac8def85ec101bdf1e857f73d30dada0d87d",
+      "failedTest": "needs both key bytes, each on its own"
+    },
+    {
+      "name": "key byte 0 is dropped from the win",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "5b5ce12a37618d50c12fd574ddfc473308b7a3038d7a974a73d5a4e474592714",
+      "failedTest": "needs both key bytes, each on its own"
+    },
+    {
+      "name": "key byte 1 is dropped from the win",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "c4557d0500ad1b0a6a145161c1bf0de0ed52e3e36a26e87bcff2931906580d1d",
+      "failedTest": "needs both key bytes, each on its own"
+    },
+    {
+      "name": "every finished game is won",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "69d8270f1e3e1aa3f86c1be073c82821ee006de7490e1db250936f4fae1974b8",
+      "failedTest": "needs both key bytes, each on its own"
+    },
+    {
+      "name": "no game is won",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "07498e3b92ff65f93fc755b3b2fca02d2ff040af8fa92138710f259954b852b2",
+      "failedTest": "needs both key bytes, each on its own"
+    },
+    {
+      "name": "every game has the same key",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "8c52106dd1c7ed8fe34de33c21fbe43ac69d0f8e7c9267fc984628d7587238dc",
+      "failedTest": "draws a new key and a new frozen mask for every game, and new traces for every call"
+    },
+    {
+      "name": "only one byte of the key is random",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "c01d011eb4d8ddac99ba97459ca282279c261f302149c6c8639204b662c085b7",
+      "failedTest": "draws a new key and a new frozen mask for every game, and new traces for every call"
+    },
+    {
+      "name": "all key bytes of a game are equal",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "cf74f2f2338c6814e1d8072bdd0868484ce73ad286f57b46c6c83ee10b661e4c",
+      "failedTest": "draws a new key and a new frozen mask for every game, and new traces for every call"
+    },
+    {
+      "name": "only half of the bits of the key are random",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "b138a32aae7472dbe7bbd3c788bfa1d98853dea02f67fe47d56c1beee3c9efd2",
+      "failedTest": "draws a new key and a new frozen mask for every game, and new traces for every call"
+    },
+    {
+      "name": "the frozen mask is key byte 0",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "31415ea60875aaff05c50f5123afa66e05f322e2a8489015f8f5a1c59c326b8a",
+      "failedTest": "draws a new key and a new frozen mask for every game, and new traces for every call"
+    },
+    {
+      "name": "only half of the bits of the frozen mask are random",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "2231a50dff9f00a169f7f306e89defee94ca5410ab4626be503b992864f0cbc6",
+      "failedTest": "draws a new key and a new frozen mask for every game, and new traces for every call"
+    },
+    {
+      "name": "only 16 bits of a seed are random",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "691529718c45c0cb50e274cebf815143c4ffce8eeca007488dd8d60970250337",
+      "failedTest": "draws a new key and a new frozen mask for every game, and new traces for every call"
+    },
+    {
+      "name": "every game has the same frozen mask",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "4e11318643f552a733a9376a307757cc82af85bacc857fac7b3d8fa58ba000d8",
+      "failedTest": "draws a new key and a new frozen mask for every game, and new traces for every call"
+    },
+    {
+      "name": "every call records the same traces",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "e49c5a06c4b7a291a0e28f872e7fd3b63bade789d7379e702abe9e59011a915e",
+      "failedTest": "draws a new key and a new frozen mask for every game, and new traces for every call"
+    },
+    {
+      "name": "all traces of a call share one seed",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "b0bf9691011f2fe32ab9a51618c9be30198bdba08454875666bc66929986d6fa",
+      "failedTest": "keeps the mask register constant in the first exercise and changes it in every trace of the second"
+    },
+    {
+      "name": "the first exercise uses fresh masks",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "8c0198ba69213e8089445f7bb5878d5ad5bedb19607ca5dade494c055987b731",
+      "failedTest": "keeps the mask register constant in the first exercise and changes it in every trace of the second"
+    },
+    {
+      "name": "the first exercise uses no mask",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "00a0638ed169cbe32f27e4f4c79db19452003e8f20059ea0d71c80a5a1446d48",
+      "failedTest": "records the traces that an independent script computed from the same seeds"
+    },
+    {
+      "name": "the second exercise uses a frozen mask",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "75e20bf36c89ac36e22801cddd7f39f1c00679eeae9ccc1146d035a5df5f7e53",
+      "failedTest": "keeps the mask register constant in the first exercise and changes it in every trace of the second"
+    },
+    {
+      "name": "the frozen mask is always 1",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "43292f7c6e979be7a3050425f1f2c31b9ac2f602218b8b6d1b32c665076d0f02",
+      "failedTest": "records the traces that an independent script computed from the same seeds"
+    },
+    {
+      "name": "every call is about key byte 0",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "3d1295df97192377503d12a45978d9183561ab3f256771485756194803d76c58",
+      "failedTest": "records the traces that an independent script computed from the same seeds"
+    },
+    {
+      "name": "the plaintext list holds zeros",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "668d00c76a7533873239fab1bd8f6287b759f898ebe9e4db60c2e9c7d2472217",
+      "failedTest": "records the traces that an independent script computed from the same seeds"
+    },
+    {
+      "name": "the first power value comes from another sample",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "bc5a37f974ad52688853770ca19d2452785ba3e2fe346cfaaa464869254fa8e2",
+      "failedTest": "records the traces that an independent script computed from the same seeds"
+    },
+    {
+      "name": "the second power value is always the one of byte 0",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "7bc3276ba1e96fb271314e42a5603d216f8d12c7da64c5f5dce7bc4aa9c065d8",
+      "failedTest": "records the traces that an independent script computed from the same seeds"
+    },
+    {
+      "name": "both power values land in one list",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "d7f05586f751810e5cb6f70fefb6783254099763a34b19d508c6cc15417262fa",
+      "failedTest": "records the traces that an independent script computed from the same seeds"
+    },
+    {
+      "name": "the traces also contain the key byte",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "853dd8a59be47ca836a3aac0d0655fd8f9b08f78d4a655368d2947071905a72d",
+      "failedTest": "records the traces that an independent script computed from the same seeds"
+    },
+    {
+      "name": "stored values may be negative",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "da4b9f97160e5286486cfbfeaa382284ba46fc039274e23d71f646e3c2e70877",
+      "failedTest": "stores every sample as a whole number from 0 to 255"
+    },
+    {
+      "name": "stored values may be larger than a byte",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "809ba3160c0cd4b1d8879910db79aacad96bd16042dfe300772a4a3f5b6480a4",
+      "failedTest": "stores every sample as a whole number from 0 to 255"
+    },
+    {
+      "name": "samples are cut instead of rounded",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "582b510eb138078815a83d87be6485c7da3e3323098bd9de8a4618717b2e2100",
+      "failedTest": "stores every sample as a whole number from 0 to 255"
+    },
+    {
+      "name": "a game may record more traces",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "e37b8ac276ff8fe590e47a0728124e8cdfa5d54b910d74725b0de466dd94519a",
+      "failedTest": "pins the limits, the noise and the values that info() discloses"
+    },
+    {
+      "name": "one call may record more traces",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "0b8a275b2b3cd6b4d6573b5733c7a8c553bcce7d3a395a1a567dbaecfc72854d",
+      "failedTest": "pins the limits, the noise and the values that info() discloses"
+    },
+    {
+      "name": "one call may record a single trace",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "ccd2944f08ec9a627efc92f445b2060fd95cb498d0e831c9ea28b89c5264efff",
+      "failedTest": "pins the limits, the noise and the values that info() discloses"
+    },
+    {
+      "name": "the bench has no noise",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "4251dd4031c37d0f60b8ae6663a2759150b92c81f5e907af5150b03e0a2776e6",
+      "failedTest": "pins the limits, the noise and the values that info() discloses"
+    },
+    {
+      "name": "the recorder has fewer steps",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "7307123272161d067c824e3eddf81255156d2c85f3848ab8fed9fd5696c3cf5d",
+      "failedTest": "pins the limits, the noise and the values that info() discloses"
+    },
+    {
+      "name": "info() may be called more often",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "85ef1bae31c330d46a057334699df944388692f3c28e4d750f5e7c03eca958d2",
+      "failedTest": "pins the limits, the noise and the values that info() discloses"
+    },
+    {
+      "name": "a call costs one, however many traces it records",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "045d164995f7695f4f59ecb8d690c93e94c7422cb5928e80d79870f0615a2c7a",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "traces are free",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "670950f1d3747d928c4441b9956eb9f9d7dbb9b4edd2c5bacbbdd7839284fe6e",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "the budget of a game is one small call larger",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "ec125b5ca5ebeae725db61b6d272ba2617bcde974f9f4bbd1796df2704cb430d",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "the budget of a game is one trace smaller",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "d850cac28b4b5cdf70950ec1c24b90ba1026397e6120c8cf5a9bffdcac4e50a2",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "info() has no limit",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "36d276a26bddcce571a3ae603e1bfe70cc277787e423fae0995fe14489de8b2d",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "info() returns another table",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "653c577e8565e4d637ff1fabab1b30f942fdfe6e4db26bd1d6af8e132761f86c",
+      "failedTest": "pins the limits, the noise and the values that info() discloses"
+    },
+    {
+      "name": "info() returns another number of traces",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "a07c0cb31716c7183cad5ee49a460eab85fd54d4e12359d069008664859aaecb",
+      "failedTest": "pins the limits, the noise and the values that info() discloses"
+    },
+    {
+      "name": "info() returns the key",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "8da7eb4c8c2a8400a9472e39f1c1b7e104b2e966f8630f1df9263df32807010c",
+      "failedTest": "pins the limits, the noise and the values that info() discloses"
+    },
+    {
+      "name": "info() returns the frozen mask",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "0d21f8be76a28f16afa437f7dc9ab9e58e424ea93ae2ded98a8546b74e1b9661",
+      "failedTest": "pins the limits, the noise and the values that info() discloses"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "0177bf2e39f6b4244fb9dbd671ad002b9316ddd14e6f17add07347a5fd3727b0",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "traces() accepts any number of arguments",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "052ea9eba868fd5962955da07c66650a8232bfc1fd25332f4241795933ae8e76",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "traces() accepts numbers that are not whole",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "7c9e9dde41554582e7929197278a83abea0540a92f93385d62148e1f849facf4",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "the index may be negative",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "cf55dfcb256b0f9e7dae3adc943fe9fe3a831697b57d5ad665fe1e5e6c90d9b9",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "the index may be 2 or more",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "31f88a5c26c7da896a5597f92292ca67bf4a6a87d47bb2aa7a5b6d5290254a76",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "a call may ask for fewer traces than the minimum",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "5ebe37393f6ed277abd2d67cbfc2bbd5363986583b63795f3aabb477ab16a094",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "the minimum itself is refused",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "72026ce2d4721078d390b34b4bebf037ab5511f370c3f157fb230150b75124d3",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "a call may ask for more traces than the maximum",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "f1205358037f0a9d12e0c969fd41eb53860619f2de9074eeca5acb018001df63",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "the maximum itself is refused",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "8463a465f8e6b0717a722c28321f7a027fc73c47270e96751ca76e5b91807ecd",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "a list of numbers is accepted as the answer",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "27330765c9e86a2c90d43af5a37f03e19f09e301695a74f475a34a8a8e8c371b",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "an answer of any length is accepted",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "6cdf4856ff78d8d5a93107e8fdd6d43f06e4338a605be1f3ed38fa849f8983c5",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "a shorter answer is accepted",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "2251a9a65ec3eb408940ae31b59e8536d7606f3c55ba8e455888e1046f5592c8",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "a longer answer is accepted",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "a9612410d277dfcaffa764005054680707db1b8370a01cb7b82007a1f4002163",
+      "failedTest": "refuses a wrong answer type, a wrong argument and too many traces or calls"
+    },
+    {
+      "name": "the title of a win is wrong",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "c03609d44846091e34ee88713747b4411cee1d4c28381ec1c14663ca51646f85",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the title of a loss is wrong",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "f61a4f69eb820a54447961c4b5afc088583ef7fefe6b83280b04e7dd72508b86",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the result names the wrong value of a key byte",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "4ff92c45ffa11932341dcd93ff2a13e1401b33c09abbfb5bbdebf8ecee2166dc",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "a wrong key byte 0 is called right",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "e5f1273d4bc9b9d1712c2fa46cdd84b21bcb9a6da7af0e87a9f35902d2484521",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "a wrong key byte 1 is called right",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "8a82bc4280d2bb93f1ce06383d59a4b1af52baf233e7a0a5761284fb390728e8",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the number of recorded traces is left out",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "81e323fd602fba7e6585528a198a1cdac8a355307590e909f3026a09b55943ff",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the second exercise names a frozen mask",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "fb84b93dda1ae0e487c03d53aa35317ff2d95cc41eea7530135e8002716d2454",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "one 1-bit is written as a plural",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "d2ac9c1412e877ec71ef9ac3cf827cf8232a670b87bc3ffd8b9bc44d2bea8116",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the 1-bits of the wrong value are counted",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "07f00db0662a1997ebea11b838722eae63271a8a18ec52d5c67dfb18e057b243",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the record holds one key byte only",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "2a1cd78eb92d3ffcb00cd160a9df671d4d5457d257062b6a7afb11304f57600d",
+      "failedTest": "writes the finished game into the record"
+    },
+    {
+      "name": "the record holds the key bytes in place of the answer",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "2a5dd2a93c4fccc1068bc713c549e847ab4b89edac275e62cbac9f51279ec7f6",
+      "failedTest": "writes the finished game into the record"
+    },
+    {
+      "name": "the record of byte 0 is wrong",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "89d3ec3b7292af1d9955b879c824e0a3b6e5701e25ea186d9cd7675c644cbca1",
+      "failedTest": "writes the finished game into the record"
+    },
+    {
+      "name": "the record of byte 1 is wrong",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "d81777c59ff4df94d8b5fd547def4d813adafa4d71ec7259b95c9469b348bc9b",
+      "failedTest": "writes the finished game into the record"
+    },
+    {
+      "name": "the record of the second exercise holds a frozen mask",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "0e56241a7b78b52877e6a2ca3c455c14fefeb9bcb0896ed22e02302a8a49d584",
+      "failedTest": "writes the finished game into the record"
+    },
+    {
+      "name": "the recorded traces are not counted",
+      "file": "src/challenge/masked-traces.ts",
+      "artifactSha256": "649b225bd47b814f55e98de94bf011fbee23f3b2db63ddbf4ef7a1818df93048",
+      "failedTest": "writes the finished game into the record"
+    }
+  ],
+  "allKilled": true
+}

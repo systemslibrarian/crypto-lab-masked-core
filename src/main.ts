@@ -15,6 +15,7 @@ import { renderCost } from './ui/panels/cost';
 import { renderFrozen } from './ui/panels/frozen';
 import { renderScope } from './ui/panels/scope';
 import { renderSplit } from './ui/panels/split';
+import { mountMaskedCoreChallenge } from './student-challenge';
 
 interface TabSpec {
   readonly id: string;
@@ -30,7 +31,28 @@ const TABS: readonly TabSpec[] = [
   { id: 'frozen', act: 'Act 4', label: 'Frozen mask', render: renderFrozen },
   { id: 'cost', act: null, label: 'Cost', render: renderCost },
   { id: 'scope', act: 'Act 5', label: 'Scope', render: renderScope },
+  // Last on purpose: the student has seen every attack before they write one.
+  { id: 'challenge', act: null, label: 'Challenge', render: renderChallenge },
 ];
+
+const CHALLENGE_INDEX = TABS.length - 1;
+/** The Challenge link and two older names for it. Shared programs (#share=…) open the tab as well. */
+const CHALLENGE_HASHES = ['#challenge', '#student-adversary', '#attack-challenge'];
+
+/** Drawn once, like every panel here, so a student's program survives every change of tab. */
+function renderChallenge(root: HTMLElement): void {
+  const mountPoint = el('div', { id: 'challenge' });
+  root.appendChild(mountPoint);
+  mountMaskedCoreChallenge(mountPoint);
+}
+
+function challengeCallout(): HTMLElement {
+  return el(
+    'aside',
+    { class: 'challenge-callout', 'aria-label': 'Student challenge' },
+    el('a', { href: '#challenge', text: '🎯 Challenge — write your own attack in Python and measure it →' })
+  );
+}
 
 function hero(): HTMLElement {
   return el(
@@ -133,8 +155,34 @@ function mount(app: HTMLElement): void {
     if (focus) buttons[index].focus();
   }
 
+  const isShared = (): boolean => location.hash.startsWith('#share=');
+
+  /** Opening the Challenge by hand puts #challenge in the address, and any other tab takes it out. */
+  function activateByHand(index: number, focus = false): void {
+    const plain = `${location.pathname}${location.search}`;
+    if (index === CHALLENGE_INDEX) {
+      if (location.hash !== '#challenge') history.replaceState(null, '', `${plain}#challenge`);
+    } else if (isShared() || CHALLENGE_HASHES.includes(location.hash)) {
+      history.replaceState(null, '', plain);
+    }
+    activate(index, focus);
+  }
+
+  /** Open the Challenge when the address asks for it. The older names become #challenge. */
+  function openChallengeFromHash(): boolean {
+    const shared = isShared();
+    if (!shared && !CHALLENGE_HASHES.includes(location.hash)) return false;
+    if (!shared && location.hash !== '#challenge') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    }
+    activate(CHALLENGE_INDEX);
+    // The page is drawn from this script, so the browser cannot find the target by itself at load.
+    requestAnimationFrame(() => document.getElementById('challenge')?.scrollIntoView({ block: 'start' }));
+    return true;
+  }
+
   buttons.forEach((btn, i) => {
-    btn.addEventListener('click', () => activate(i));
+    btn.addEventListener('click', () => activateByHand(i));
     // Arrow-key roving focus is what makes a tablist a tablist rather than a
     // row of buttons that happens to carry the roles.
     btn.addEventListener('keydown', (e) => {
@@ -147,12 +195,13 @@ function mount(app: HTMLElement): void {
       const next = keys[e.key];
       if (next === undefined) return;
       e.preventDefault();
-      activate(next, true);
+      activateByHand(next, true);
     });
   });
 
-  replace(app, hero(), modelBanner(), el('main', {}, tablist, panels));
-  activate(0);
+  replace(app, hero(), challengeCallout(), modelBanner(), el('main', {}, tablist, panels));
+  if (!openChallengeFromHash()) activate(0);
+  window.addEventListener('hashchange', openChallengeFromHash);
 
   const footer = el(
     'footer',

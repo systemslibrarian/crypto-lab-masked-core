@@ -88,33 +88,35 @@ body {
   padding: 0 clamp(0.9rem, 3vw, 2rem) 3rem;
 }
 
-#app p {
+/* The Challenge tab holds a shared panel with its own stylesheet. The rules for plain elements
+   below skip it: `:where(…)` adds nothing to their weight, so the other tabs look as before. */
+#app p:where(:not(#challenge *)) {
   margin: 0 0 0.75rem;
 }
-#app h2,
-#app h3,
-#app h4 {
+#app h2:where(:not(#challenge *)),
+#app h3:where(:not(#challenge *)),
+#app h4:where(:not(#challenge *)) {
   line-height: 1.25;
   margin: 0 0 0.5rem;
 }
-#app h2 {
+#app h2:where(:not(#challenge *)) {
   font-size: clamp(1.15rem, 2.2vw, 1.45rem);
 }
-#app h3 {
+#app h3:where(:not(#challenge *)) {
   font-size: 1.05rem;
 }
-#app h4 {
+#app h4:where(:not(#challenge *)) {
   font-size: 0.92rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
-#app a {
+#app a:where(:not(#challenge *)) {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-#app code,
+#app code:where(:not(#challenge *)),
 #app .mono {
   font-family: var(--mono);
   font-size: 0.92em;
@@ -324,7 +326,7 @@ body {
   gap: 0.3rem;
   min-width: 0;
 }
-.field > label,
+.field > label:where(:not(#challenge *)),
 .group-label {
   font-size: 0.78rem;
   font-weight: 700;
@@ -369,7 +371,7 @@ input[type='range'] {
   min-height: 2.4rem;
 }
 
-#app button {
+#app button:where(:not(#challenge *)) {
   appearance: none;
   font: inherit;
   font-size: 0.88rem;
@@ -382,26 +384,26 @@ input[type='range'] {
   color: var(--text);
   cursor: pointer;
 }
-#app button:hover:not(:disabled) {
+#app button:hover:not(:disabled):where(:not(#challenge *)) {
   background: var(--surface-3);
   border-color: var(--accent);
 }
-#app button:disabled {
+#app button:disabled:where(:not(#challenge *)) {
   cursor: not-allowed;
   color: var(--text-muted);
   border-color: var(--border);
 }
-#app button.primary {
+#app button.primary:where(:not(#challenge *)) {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
 }
-#app button.primary:hover:not(:disabled) {
+#app button.primary:hover:not(:disabled):where(:not(#challenge *)) {
   background: var(--accent-dim);
   border-color: var(--accent-dim);
   color: var(--accent-ink);
 }
-#app button.primary:disabled {
+#app button.primary:disabled:where(:not(#challenge *)) {
   background: var(--surface-3);
   color: var(--text-muted);
   border-color: var(--border);
@@ -614,13 +616,13 @@ tr.is-true-key td {
 
 /* ── Disclosure ───────────────────────────────────────────────────────────── */
 
-details {
+details:where(:not(#challenge *)) {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface-2);
   margin: 0.8rem 0 0;
 }
-summary {
+summary:where(:not(#challenge *)) {
   cursor: pointer;
   padding: 0.6rem 0.9rem;
   font-weight: 600;
@@ -630,7 +632,7 @@ summary {
 summary::marker {
   color: var(--accent);
 }
-details > *:not(summary) {
+details > *:not(summary):where(:not(#challenge *)) {
   padding: 0 0.9rem 0.9rem;
   margin-top: 0;
 }
@@ -687,6 +689,61 @@ details .derivation {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ── Student Challenge (the shared panel brings its own stylesheet) ───────── */
+
+#app .challenge-callout {
+  margin: 0 0 1.25rem;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface));
+}
+#app .challenge-callout a {
+  font-weight: 700;
+}
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--surface-3);
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok);
+  --student-ok-bg: color-mix(in oklab, var(--ok) 10%, var(--surface-2));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--alarm);
+  --student-warning-bg: color-mix(in oklab, var(--alarm) 10%, var(--surface-2));
+  --student-alarm: var(--bad);
+  --student-alarm-bg: color-mix(in oklab, var(--bad) 10%, var(--surface-2));
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* The sticky site bar must not cover the title when a link opens the panel. */
+  scroll-margin-top: 5rem;
+}
+/* A program must look exactly as it is typed: no box around a line, and no ligature that draws
+   -> or == as one sign. */
+#challenge pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+#challenge,
+#challenge :is(#student-code, input, select, pre, code) {
+  font-variant-ligatures: none;
 }
 
 #further-reading, #further-reading * { box-sizing: border-box; }

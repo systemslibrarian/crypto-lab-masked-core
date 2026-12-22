@@ -1,0 +1,305 @@
+{
+  "source": "FIPS 197 for the S-box and the example key of its Appendix B. The trace formulas are the ones that the lab documents in src/leakage: 1 unit for each 1-bit, Gaussian noise with sigma 1, and a base level for each sample.",
+  "computed_with": "A separate Python script (standard library only) that shares no code with the lab or the kit. Its S-box comes from brute-force inverses, and an AES-128 built on it agreed with the OpenSSL command line on 300 random blocks.",
+  "sbox_hex": "637c777bf26b6fc53001672bfed7ab76ca82c97dfa5947f0add4a2af9ca472c0b7fd9326363ff7cc34a5e5f171d8311504c723c31896059a071280e2eb27b27509832c1a1b6e5aa0523bd6b329e32f8453d100ed20fcb15b6acbbe394a4c58cfd0efaafb434d338545f9027f503c9fa851a3408f929d38f5bcb6da2110fff3d2cd0c13ec5f974417c4a77e3d645d197360814fdc222a908846eeb814de5e0bdbe0323a0a4906245cc2d3ac629195e479e7c8376d8dd54ea96c56f4ea657aae08ba78252e1ca6b4c6e8dd741f4bbd8b8a703eb5664803f60e613557b986c11d9ee1f8981169d98e949b1e87e9ce5528df8ca1890dbfe6426841992d0fb054bb16",
+  "key_hex": "2b7e151628aed2a6abf7158809cf4f3c",
+  "frozen_mask": 92,
+  "base_levels": {
+    "mask_register": 29.198276724971,
+    "output_byte_0": 24.122188294226,
+    "output_byte_1": 24.208062987058
+  },
+  "stored_samples": [
+    {
+      "sample": -3,
+      "stored": 0
+    },
+    {
+      "sample": 0,
+      "stored": 0
+    },
+    {
+      "sample": 26.1,
+      "stored": 104
+    },
+    {
+      "sample": 31.9,
+      "stored": 128
+    },
+    {
+      "sample": 63.7,
+      "stored": 255
+    },
+    {
+      "sample": 63.8,
+      "stored": 255
+    },
+    {
+      "sample": 70,
+      "stored": 255
+    }
+  ],
+  "traces": [
+    {
+      "exercise": "frozen-mask",
+      "index": 0,
+      "seed": 1,
+      "plaintext": 160,
+      "mask": 92,
+      "noise": [
+        1.474602096799,
+        0.006577192658
+      ],
+      "mask_power": 139,
+      "output_power": 109
+    },
+    {
+      "exercise": "frozen-mask",
+      "index": 0,
+      "seed": 20260822,
+      "plaintext": 128,
+      "mask": 92,
+      "noise": [
+        1.18167888316,
+        0.010320209208
+      ],
+      "mask_power": 138,
+      "output_power": 117
+    },
+    {
+      "exercise": "frozen-mask",
+      "index": 0,
+      "seed": 3735928559,
+      "plaintext": 240,
+      "mask": 92,
+      "noise": [
+        -0.336287824995,
+        -1.866125425929
+      ],
+      "mask_power": 131,
+      "output_power": 109
+    },
+    {
+      "exercise": "frozen-mask",
+      "index": 0,
+      "seed": 4294967295,
+      "plaintext": 229,
+      "mask": 92,
+      "noise": [
+        -0.187672727897,
+        0.13991437367
+      ],
+      "mask_power": 132,
+      "output_power": 121
+    },
+    {
+      "exercise": "frozen-mask",
+      "index": 1,
+      "seed": 1,
+      "plaintext": 0,
+      "mask": 92,
+      "noise": [
+        1.474602096799,
+        1.329518132724
+      ],
+      "mask_power": 139,
+      "output_power": 126
+    },
+    {
+      "exercise": "frozen-mask",
+      "index": 1,
+      "seed": 20260822,
+      "plaintext": 167,
+      "mask": 92,
+      "noise": [
+        1.18167888316,
+        0.194792516958
+      ],
+      "mask_power": 138,
+      "output_power": 114
+    },
+    {
+      "exercise": "frozen-mask",
+      "index": 1,
+      "seed": 3735928559,
+      "plaintext": 68,
+      "mask": 92,
+      "noise": [
+        -0.336287824995,
+        0.724540682403
+      ],
+      "mask_power": 131,
+      "output_power": 120
+    },
+    {
+      "exercise": "frozen-mask",
+      "index": 1,
+      "seed": 4294967295,
+      "plaintext": 48,
+      "mask": 92,
+      "noise": [
+        -0.187672727897,
+        -0.468042052059
+      ],
+      "mask_power": 132,
+      "output_power": 115
+    },
+    {
+      "exercise": "fresh-mask",
+      "index": 0,
+      "seed": 1,
+      "plaintext": 160,
+      "mask": 81,
+      "noise": [
+        1.474602096799,
+        0.006577192658
+      ],
+      "mask_power": 135,
+      "output_power": 113
+    },
+    {
+      "exercise": "fresh-mask",
+      "index": 0,
+      "seed": 20260822,
+      "plaintext": 128,
+      "mask": 179,
+      "noise": [
+        1.18167888316,
+        0.010320209208
+      ],
+      "mask_power": 142,
+      "output_power": 113
+    },
+    {
+      "exercise": "fresh-mask",
+      "index": 0,
+      "seed": 3735928559,
+      "plaintext": 240,
+      "mask": 234,
+      "noise": [
+        -0.336287824995,
+        -1.866125425929
+      ],
+      "mask_power": 135,
+      "output_power": 105
+    },
+    {
+      "exercise": "fresh-mask",
+      "index": 0,
+      "seed": 4294967295,
+      "plaintext": 229,
+      "mask": 159,
+      "noise": [
+        -0.187672727897,
+        0.13991437367
+      ],
+      "mask_power": 140,
+      "output_power": 105
+    },
+    {
+      "exercise": "fresh-mask",
+      "index": 1,
+      "seed": 1,
+      "plaintext": 0,
+      "mask": 81,
+      "noise": [
+        1.474602096799,
+        1.329518132724
+      ],
+      "mask_power": 135,
+      "output_power": 114
+    },
+    {
+      "exercise": "fresh-mask",
+      "index": 1,
+      "seed": 20260822,
+      "plaintext": 167,
+      "mask": 179,
+      "noise": [
+        1.18167888316,
+        0.194792516958
+      ],
+      "mask_power": 142,
+      "output_power": 110
+    },
+    {
+      "exercise": "fresh-mask",
+      "index": 1,
+      "seed": 3735928559,
+      "plaintext": 68,
+      "mask": 234,
+      "noise": [
+        -0.336287824995,
+        0.724540682403
+      ],
+      "mask_power": 135,
+      "output_power": 116
+    },
+    {
+      "exercise": "fresh-mask",
+      "index": 1,
+      "seed": 4294967295,
+      "plaintext": 48,
+      "mask": 159,
+      "noise": [
+        -0.187672727897,
+        -0.468042052059
+      ],
+      "mask_power": 140,
+      "output_power": 107
+    }
+  ],
+  "masks_by_number_of_ones": [
+    1,
+    8,
+    28,
+    56,
+    70,
+    56,
+    28,
+    8,
+    1
+  ],
+  "answers": [
+    {
+      "answer_hex": "2b7e",
+      "won": true,
+      "right": [
+        true,
+        true
+      ]
+    },
+    {
+      "answer_hex": "2b7f",
+      "won": false,
+      "right": [
+        true,
+        false
+      ]
+    },
+    {
+      "answer_hex": "2a7e",
+      "won": false,
+      "right": [
+        false,
+        true
+      ]
+    },
+    {
+      "answer_hex": "7e2b",
+      "won": false,
+      "right": [
+        false,
+        false
+      ]
+    },
+    {
+      "answer_hex": "0000",
+      "won": false,
+      "right": [
+        false,
+        false
+      ]
+    }
+  ]
+}

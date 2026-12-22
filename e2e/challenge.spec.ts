@@ -1,0 +1,305 @@
+import { readFileSync } from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+const program = (path: string): string =>
+  readFileSync(new URL(`../python/${path}`, import.meta.url), 'utf8');
+
+/* ---------- This lab ---------- */
+
+const LAB = {
+  kind: 'Recover',
+  level: 'Advanced',
+  kit: 'masked-core-python-kit.zip',
+  reading: '#further-reading',
+  readingItems: 2,
+  define: 'def recover(oracle) -> bytes:',
+  /**
+   * Programs that break a rule of the game, and words the error must contain. The unit tests
+   * cover the other rules: after every error, the page has to start Python again.
+   */
+  misuse: [
+    { body: 'return [43, 126]', says: /must return the two key bytes as bytes/ },
+    { body: 'return bytes(oracle.traces(0)["plaintext"][:2])', says: /needs two whole numbers/ },
+    { body: 'return [bytes(oracle.traces(0, 2000)["plaintext"][:2]) for _ in range(3)][0]', says: /Over budget: this game allows 4000/ },
+  ],
+};
+
+/** Replace one line of a program, and be sure that it was there exactly once. */
+const without = (source: string, idea: string, replacement: string): string => {
+  expect(source.split(idea)).toHaveLength(2);
+  return source.replace(idea, replacement);
+};
+
+/**
+ * Each control is the solution without its key idea. By theory it wins 1 game in 65,536, and a
+ * solution loses fewer than 1 game in 10,000 (see "What to expect" in the README).
+ */
+const EXERCISES = [
+  {
+    // The control sorts the traces by a bit of plaintext XOR key and leaves the S-box out. Then
+    // every key byte gives the same two groups, so nothing separates the right one.
+    id: 'masked-core-frozen-mask',
+    starter: program('starters/frozen_mask.py'),
+    solution: program('solutions/frozen_mask.py'),
+    control: without(
+      program('solutions/frozen_mask.py'),
+      'bit = sbox[plaintext ^ guess] & 1',
+      'bit = (plaintext ^ guess) & 1',
+    ),
+    controlSays: 'These are not the key bytes',
+  },
+  {
+    // The control uses only one of the two power values, which is the first-order attack.
+    id: 'masked-core-fresh-mask',
+    starter: program('starters/fresh_mask.py'),
+    solution: program('solutions/fresh_mask.py'),
+    control: without(
+      program('solutions/fresh_mask.py'),
+      '(mask_power - mask_average) * (output_power - output_average)',
+      '(output_power - output_average)',
+    ),
+    controlSays: 'These are not the key bytes',
+  },
+];
+
+test('a program that wins one exercise wins no game in the other', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto('./#challenge');
+  const [frozen, fresh] = EXERCISES;
+  await page.locator('#student-exercise').selectOption(fresh!.id);
+  expect(await wins(page, frozen!.solution)).toBe(0);
+  await expect(page.locator('#student-trial')).not.toContainText('The frozen mask was');
+  await page.locator('#student-exercise').selectOption(frozen!.id);
+  expect(await wins(page, fresh!.solution)).toBe(0);
+  await expect(page.locator('#student-trial')).toContainText('The frozen mask was');
+});
+
+test('Challenge is the last tab, keeps the program, and follows the address', async ({ page }) => {
+  await page.goto('.');
+  const tab = page.getByRole('tab', { name: 'Challenge', exact: true });
+  await expect(page.getByRole('tab').last()).toHaveText('Challenge');
+  await expect(tab).toHaveAttribute('id', 'tab-challenge');
+  await expect(tab).toHaveAttribute('aria-controls', 'panel-challenge');
+  await expect(page.locator('#panel-challenge')).toHaveAttribute('aria-labelledby', 'tab-challenge');
+  await expect(page.locator('#panel-challenge')).toBeEmpty();
+
+  // Opened by hand, the tab puts #challenge into the address, and the program stays.
+  await tab.click();
+  await expect(page).toHaveURL(/#challenge$/);
+  await page.locator('#student-code').fill('# my own work\n');
+  await page.getByRole('tab', { name: /Scope/ }).click();
+  await expect(page).not.toHaveURL(/#/);
+  await expect(page.locator('#panel-challenge')).toBeHidden();
+  await page.locator('.challenge-callout a').click();
+  await expect(page.locator('#student-code')).toHaveValue('# my own work\n');
+  await expect(page).toHaveURL(/#challenge$/);
+
+  // The keyboard reaches it in both directions, and the end of the list is the Challenge.
+  await tab.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#tab-split')).toBeFocused();
+  await expect(page).not.toHaveURL(/#/);
+  await page.keyboard.press('ArrowLeft');
+  await expect(tab).toBeFocused();
+  await expect(page).toHaveURL(/#challenge$/);
+  await page.keyboard.press('Home');
+  await page.keyboard.press('End');
+  await expect(tab).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#student-code')).toHaveValue('# my own work\n');
+});
+
+/* ---------- The same in every lab ---------- */
+
+const FIRST = EXERCISES[0]!;
+const RUNTIME = { timeout: 120_000 };
+
+/** Start a run and wait for that run, not an earlier one, to finish. */
+async function run(page: Page, source: string, trials = 10): Promise<string> {
+  const state = page.locator('#student-state');
+  const previous = await state.getAttribute('data-run-id');
+  await page.locator('#student-code').fill(source);
+  await page.locator('#student-trials').fill(String(trials));
+  await page.locator('#student-run').click();
+  await expect(state).not.toHaveAttribute('data-run-id', previous ?? '', RUNTIME);
+  await expect(state).toHaveAttribute('data-state', /^(complete|error)$/, RUNTIME);
+  return (await state.getAttribute('data-state'))!;
+}
+
+async function wins(page: Page, source: string, trials = 10): Promise<number> {
+  const state = await run(page, source, trials);
+  expect(state, await page.locator('#student-state').innerText()).toBe('complete');
+  await expect(page.locator('#student-completed')).toHaveText(String(trials));
+  return Number(await page.locator('#student-wins').textContent());
+}
+
+async function expectError(page: Page, source: string, says: string | RegExp): Promise<void> {
+  expect(await run(page, source)).toBe('error');
+  await expect(page.locator('#student-state')).toContainText(says);
+  await expect(page.locator('#student-wins')).toHaveText('0');
+}
+
+test.describe('Python Challenge', () => {
+  test.describe.configure({ timeout: 180_000 });
+
+  test('the panel has the shared layout and loads no Python before the first run', async ({ page }) => {
+    const runtimeRequests: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().includes('/pyodide/')) runtimeRequests.push(request.url());
+    });
+    await page.goto('.');
+    await expect(page.locator('.cl-hero + .challenge-callout a')).toHaveText(
+      '🎯 Challenge — write your own attack in Python and measure it →',
+    );
+    await page.locator('.challenge-callout a').click();
+    await expect(page).toHaveURL(/#challenge$/);
+    await expect(page.locator('#challenge h2').first()).toHaveText('Challenge');
+    await expect(page.locator('#challenge h2').first()).toBeInViewport();
+    await expect(page.locator('.challenge-kind')).toHaveText(LAB.kind);
+    await expect(page.locator('.challenge-level')).toHaveText(LAB.level);
+    // The panel stands after every exhibit and before the page's footer and its reading list.
+    expect(await page.evaluate((reading) => {
+      const panel = document.querySelector('#challenge')!;
+      const before = (selector: string) =>
+        Boolean(panel.compareDocumentPosition(document.querySelector(selector)!) & Node.DOCUMENT_POSITION_FOLLOWING);
+      return { count: document.querySelectorAll('#challenge').length, footer: before('footer'), reading: before(reading) };
+    }, LAB.reading)).toEqual({ count: 1, footer: true, reading: true });
+    // The reading list keeps every entry that it had. Later additions are welcome.
+    expect(await page.locator(`${LAB.reading} li`).count()).toBeGreaterThanOrEqual(LAB.readingItems);
+    await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
+    await expect(page.locator('#challenge')).toHaveAttribute('data-pyodide-version', '314.0.8');
+    expect(
+      await page.locator('[data-challenge-part]').evaluateAll((nodes) =>
+        nodes.map((node) => (node as HTMLElement).dataset.challengePart),
+      ),
+    ).toEqual(['title', 'goal', 'intro', 'reference', 'editor', 'execution', 'results', 'solution', 'share', 'kit']);
+
+    for (const exercise of EXERCISES) {
+      if (EXERCISES.length > 1) await page.locator('#student-exercise').selectOption(exercise.id);
+      await expect(page.locator('#student-code')).toHaveValue(exercise.starter);
+      expect(exercise.starter).toContain(LAB.define);
+    }
+    const kit = page.locator('#student-python-kit a');
+    await expect(kit).toHaveAttribute('href', LAB.kit);
+    const file = await page.request.get(new URL(LAB.kit, page.url()).href);
+    expect(file.status()).toBe(200);
+    expect((await file.body()).subarray(0, 2).toString()).toBe('PK');
+    expect(runtimeRequests).toEqual([]);
+  });
+
+  test('earlier Challenge links open the same panel', async ({ page }) => {
+    for (const anchor of ['student-adversary', 'attack-challenge']) {
+      await page.goto(`./#${anchor}`);
+      await expect(page).toHaveURL(/#challenge$/);
+      await expect(page.locator('#challenge h2').first()).toBeInViewport();
+    }
+    await page.evaluate(() => { location.hash = '#attack-challenge'; });
+    await expect(page).toHaveURL(/#challenge$/);
+  });
+
+  for (const exercise of EXERCISES) {
+    test(`${exercise.id}: the solution wins every game, the starter and the control win none`, async ({ page }) => {
+      await page.goto('./#challenge');
+      if (EXERCISES.length > 1) await page.locator('#student-exercise').selectOption(exercise.id);
+      expect(await wins(page, exercise.starter)).toBe(0);
+      expect(await wins(page, exercise.control)).toBe(0);
+      await expect(page.locator('#student-trial')).toContainText(exercise.controlSays);
+      expect(await wins(page, exercise.solution)).toBe(10);
+      await expect(page.locator('#student-success')).toHaveText(/100/);
+
+      // The solution on the page is the program that was just measured.
+      await page.locator('#student-worked summary').click();
+      await expect(page.locator('#student-worked-code')).toHaveText(exercise.solution);
+      await page.locator('#student-load-worked').click();
+      await expect(page.locator('#student-code')).toHaveValue(exercise.solution);
+    });
+  }
+
+  test('a result stays until the program really changes, and every run is new', async ({ page }) => {
+    await page.goto('./#challenge');
+    const state = page.locator('#student-state');
+    expect(await wins(page, FIRST.solution)).toBe(10);
+    const first = (await state.getAttribute('data-run-id'))!;
+    await page.locator('#student-code').dispatchEvent('input');
+    await page.locator('#student-trials').dispatchEvent('input');
+    await expect(state).toHaveAttribute('data-state', 'complete');
+    await expect(state).toHaveAttribute('data-run-id', first);
+
+    await page.locator('#student-code').fill(`${FIRST.solution}\n# a real change\n`);
+    await expect(state).toHaveAttribute('data-state', 'retired');
+    await expect(state).toContainText('Run again');
+
+    await page.locator('#student-run').click();
+    await expect(state).not.toHaveAttribute('data-run-id', first);
+    const second = (await state.getAttribute('data-run-id'))!;
+    await page.locator('#student-run').dispatchEvent('click');
+    await expect(state).toHaveAttribute('data-state', 'complete', RUNTIME);
+    await expect(state).toHaveAttribute('data-run-id', second);
+  });
+
+  test('breaking a rule of the game is an error, never a win, and the next run is clean', async ({ page }) => {
+    await page.goto('./#challenge');
+    for (const { body, says } of LAB.misuse) {
+      await expectError(page, `${LAB.define}\n    ${body}\n`, says);
+    }
+    expect(await wins(page, FIRST.solution)).toBe(10);
+  });
+
+  test('exceptions, missing answers and endless loops are named, and the next run is clean', async ({ page }) => {
+    await page.goto('./#challenge');
+    await expectError(page, `${LAB.define}\n    raise RuntimeError("student marker")\n`, 'student marker');
+    await expectError(page, `${LAB.define}\n    pass\n`, 'finished without returning anything');
+    await expectError(page, `${LAB.define}\n    while True:\n        pass\n`, 'exceeded its 4000 ms time limit');
+    expect(await wins(page, FIRST.solution)).toBe(10);
+  });
+
+  test('when Python cannot load, the page says so and still offers the kit', async ({ page }) => {
+    await page.route('**/pyodide/**', (route) => route.abort());
+    await page.goto('./#challenge');
+    await expectError(page, FIRST.solution, 'Python could not be loaded');
+    await expect(page.locator('#student-python-kit a')).toBeVisible();
+  });
+
+  test('shared links carry the program without running it, and bad links are refused', async ({ page, context }) => {
+    await page.goto('./#challenge');
+    await page.locator('#student-code').fill(FIRST.control);
+    await page.locator('#student-share').click();
+    const link = await page.locator('#student-share-link').evaluate((node) =>
+      (node as HTMLInputElement).value || (node as HTMLAnchorElement).href || node.textContent || '',
+    );
+    expect(link).toContain('#share=');
+
+    await page.locator('#student-code').fill(`# ${'x'.repeat(9000)}\n${FIRST.control}`);
+    await page.locator('#student-share').click();
+    await expect(page.locator('#student-share-status')).toContainText('too long to share as a link');
+    await expect(page.locator('#student-share-link')).toBeHidden();
+
+    for (const [url, opened] of [[link, true], [`${page.url().split('#')[0]}#share=not-really-base64!!`, false]] as const) {
+      const other = await context.newPage();
+      const requested: string[] = [];
+      other.on('request', (request) => requested.push(request.url()));
+      await other.goto(url);
+      if (opened) await expect(other.locator('#student-code')).toHaveValue(FIRST.control);
+      else await expect(other.locator('#student-share-status')).toContainText('damaged');
+      await expect(other.locator('#student-completed')).toHaveText('0');
+      expect(requested.some((request) => request.includes('/pyodide/'))).toBe(false);
+      await other.close();
+    }
+  });
+
+  for (const [name, width] of [['desktop', 1280], ['phone', 380], ['small phone', 320]] as const) {
+    test(`the finished panel passes axe and fits a ${name} screen`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('./#challenge');
+      expect(await wins(page, FIRST.solution)).toBe(10);
+      await page.locator('#student-worked summary').click();
+      const results = await new AxeBuilder({ page }).include('#challenge').include(LAB.reading).analyze();
+      expect(results.violations).toEqual([]);
+      const tooWide = await page.locator(`#challenge, ${LAB.reading}`).evaluateAll((nodes) =>
+        nodes.filter((node) => node.scrollWidth > node.clientWidth + 1).map((node) => node.id),
+      );
+      expect(tooWide).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    });
+  }
+});

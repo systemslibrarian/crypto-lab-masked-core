@@ -17,7 +17,9 @@ An interactive bench for the countermeasure itself. The catalog already teaches 
 several places — Nonce Guard's misuse resistance, Downgrade Wire's transcript binding,
 Timing Side-Channel's constant-time compare, KEM Trap's key confirmation, Protocol Compose's
 Encrypt-then-MAC. What it has not done before is make a countermeasure the object under
-measurement and then break it.
+measurement and then break it. In the **Challenge**, students write these attacks themselves in
+Python: they recover two key bytes from masked power traces, first with a frozen mask and then
+with fresh masks.
 
 The construction is **first-order Boolean masking of AES-128**. The AES state is
 carried as two shares `(x ^ m, m)`. ShiftRows and MixColumns are linear over GF(2)
@@ -107,6 +109,59 @@ disclosures so a newcomer can skip them and an expert can check them.
    control. This observes a joint share sum, outside the one-register AES model, and is
    neither sampled TVLA nor hardware leakage or key recovery. It is motivated by
    [Moos, TCHES 2019, pp. 216–221](https://doi.org/10.13154/tches.v2019.i3.202-232).
+7. **Challenge** — write the attack yourself in Python, inside the page, and measure how
+   often it works. See [the next section](#challenge-recover-key-bytes-from-masked-power-traces).
+
+## Challenge: Recover Key Bytes from Masked Power Traces
+
+The [Challenge tab](https://systemslibrarian.github.io/crypto-lab-masked-core/#challenge) lets
+students write and run Python in the page. It has two exercises, both at advanced level.
+
+| Exercise | The mask | What the program needs |
+| --- | --- | --- |
+| Frozen mask | secret, but the same in every trace of a game | one power value per trace |
+| Fresh mask | new and random in every trace | two power values per trace, combined |
+
+**What the program receives.** `oracle.info()` returns the public S-box and the number of traces
+that a game may record. `oracle.traces(index, count)` records new traces for key byte 0 or 1. It
+returns three lists: the plaintext bytes, the power while the chip stores the mask, and the
+power while it stores the masked S-box output. A game may record 4,000 traces, 10 to 2,000 in
+each call.
+
+**What it must return.** Key byte 0 and key byte 1, as two bytes.
+
+**When a game is won.** Both key bytes must be right. Every game draws a new AES key and a new
+frozen mask, and every trace has its own random plaintext and noise. An exception, a wrong
+return type, a wrong argument, too many traces or a timeout stops the run as an error and is
+never counted as a win.
+
+### What to expect
+
+| Program | Frozen mask | Fresh mask |
+| --- | --- | --- |
+| Worked solution 1: sort the traces by one bit of the S-box output | wins (loses fewer than 1 game in 10,000) | wins 1 game in 65,536 |
+| Worked solution 2: combine the two power values with the centred product | wins about as rarely as a guess | wins (loses fewer than 1 game in 10,000) |
+| Compare the power with the number of 1-bits (Act 1) | wins about 7 games in 10 | wins 1 game in 65,536 |
+| The starters, or any guess | wins 1 game in 65,536 | wins 1 game in 65,536 |
+
+These values come from theory, except two: "about as rarely as a guess" and "7 games in 10". They
+come from a separate simulation of 400,000 games. In it, worked solution 1 lost 6 games with a
+frozen mask, and worked solution 2 lost none with fresh masks. The third row is the
+balanced-constant trap from Act 4: 70 of the 256 masks have four 1-bits, and with such a mask the
+average power is the same for every number of 1-bits.
+
+The bench in this Challenge has less noise (sigma 1) than the preset of the bench tab (sigma 6),
+so that a program needs only 2,000 traces for each key byte. The number of traces is a property of
+this simulated model, not of a real chip.
+
+The traces come from the same bench as the exhibits, in `src/leakage/` and `src/mask/`. The rules
+of the game are in `src/challenge/masked-traces.ts`. Python runs in the browser with Pyodide,
+in its own worker. It is served from this site and is loaded only when a program runs for the
+first time.
+
+**Python kit.** The panel links to `masked-core-python-kit.zip`, which plays the same games on your
+own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -217,11 +272,12 @@ npm run dev            # http://localhost:5173/crypto-lab-masked-core/
 ```
 
 ```bash
-npm test               # unit suite: spec KATs, exhaustive identities, seeded band gate
+npm test               # Python kit tests, then the unit suite: spec KATs, exhaustive identities, seeded band gate
 npm run build          # typecheck + production build
 npx playwright install chromium
 npm run test:a11y      # the WCAG 2.1 AA gate, against the production build
-npm run test:claims    # the claims suite: does the page tell the truth?
+npm run test:claims    # the claims suite: does the page tell the truth? Also the Challenge, with real Python
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
 
 ## Related Demos
@@ -243,7 +299,8 @@ npm run test:claims    # the claims suite: does the page tell the truth?
 
 Vite + TypeScript, no runtime dependencies, static to GitHub Pages.
 
-**Unit suite — 142 tests across 12 files (`npm test`), all passing.**
+**Unit suite — 155 tests across 13 files (`npm test`), all passing.** `npm test` first runs 14
+tests of the Python kit.
 
 | File | What it proves |
 |---|---|
@@ -253,6 +310,14 @@ Vite + TypeScript, no runtime dependencies, static to GitHub Pages.
 | `src/claims/bands.test.ts` | the seeded traces-to-disclosure band gate, and the cost-ratio floor |
 | `src/attack/*.test.ts` | the streaming accumulators against direct two-pass computations; the second-order prefix algebra against a naive re-implementation; the stability rule on a scripted rank sequence |
 | `src/leakage/traces.test.ts` | the bench is deterministic, protections are a controlled experiment, and unmasking a noiseless masked trace reproduces the unprotected one exactly |
+| `src/challenge/masked-traces.test.ts` | the rules of the Challenge: the limits, both key bytes needed, fresh random values, every message, and 16 traces that a separate script computed |
+| `python/tests/test_kit.py` | the Python kit follows the same rules, reproduces the same 16 traces, and its solutions win while the same programs without their key idea lose |
+
+`python/fixtures/masked-traces.json` holds the values that the page and the kit must both reproduce.
+A separate Python script computed them. An AES-128 built on its S-box agreed with OpenSSL on 300
+random blocks. `npm run test:challenge-mutations` makes 77 deliberate mistakes in the rules of the
+Challenge, one at a time. Each one changes the production build and makes a named test fail. The
+measured hashes are in `mutation-evidence-challenge.json`.
 
 **Known-answer vector sources** are in `src/aes/vectors.ts`, copied from the standards
 (FIPS-197 (2001) Figure 7, A.1, B, C.1; NIST SP 800-38A F.1.1) rather than generated by this code —
@@ -278,7 +343,8 @@ masking would have improved — and a band violation is what surfaces that.
 **Accessibility is enforced, not aspirational.** `@axe-core/playwright` scans the
 *production build* for zero WCAG 2.1 A/AA violations at 1280px and at 380px, across every
 state the lab renders — including all four verdict tones, four different refusal paths, the
-retired-verdict states, every disclosure, three hover states and three focus rings. The gate
+retired-verdict states, every disclosure, three hover states, three focus rings, and the
+Challenge after a finished run and after an error. The gate
 also computes contrast arithmetically (axe declines to judge `color-mix()` fills, which is
 what every verdict on this page is made of), asserts axe's `incomplete` bucket rather than
 only `violations`, and carries a non-text-contrast oracle ratcheted against an empty
@@ -286,7 +352,7 @@ baseline. Both it and the claims suite block the Pages deploy.
 
 ## Performance
 
-Everything runs in one browser tab with no worker. A 30,000-trace second-order attack —
+The exhibits run in one browser tab with no worker. A 30,000-trace second-order attack —
 generating the traces from the real masked cipher, accumulating five sums per key guess, and
 reading the correlation at 25 checkpoints — takes well under a second on a laptop; the
 120,000-trace claim reproduction takes a few seconds. Traces are streamed in 3,000-trace
