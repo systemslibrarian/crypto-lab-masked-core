@@ -211,7 +211,9 @@ function mount(app: HTMLElement): void {
         'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
     })
   );
-  app.insertAdjacentElement('afterend', footer);
+  // The footer closes the page: it goes after the Further reading and Related demos blocks that
+  // scripts/reading-sync.mjs writes into index.html after #app.
+  (document.querySelector('.related-demos') ?? app).insertAdjacentElement('afterend', footer);
 }
 
 const app = document.getElementById('app');

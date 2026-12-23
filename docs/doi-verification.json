@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-21T14:12:43.120192+00:00",
-  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged. Research and attack papers added 2026-12-23 were checked against OpenAlex (title, year, authors, abstract where OpenAlex has one) and their Master Catalog rows.",
   "records": [
     {
       "doi": "10.1007/978-3-540-45146-4_27",
@@ -43,6 +43,116 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
       "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    },
+    {
+      "doi": "10.1007/s13389-011-0006-y",
+      "title": "Introduction to differential power analysis",
+      "authors": [
+        "Paul C. Kocher",
+        "Joshua S. Jaffe",
+        "Benjamin Jun",
+        "Pankaj Rohatgi"
+      ],
+      "year": 2011,
+      "venue": "Journal of Cryptographic Engineering",
+      "publisher": "Springer Science+Business Media",
+      "pages": "5-27",
+      "officialSource": "https://doi.org/10.1007/s13389-011-0006-y",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s13389-011-0006-y",
+      "catalogId": "CM571",
+      "citation": "Paul C. Kocher, Joshua Jaffe, Benjamin Jun, Pankaj Rohatgi. Introduction to differential power analysis. Journal of Cryptographic Engineering 1(1), 2011, pp. 5-27.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-540-28632-5_2",
+      "title": "Correlation Power Analysis with a Leakage Model",
+      "authors": [
+        "Éric Brier",
+        "Christophe Clavier",
+        "Francis Olivier"
+      ],
+      "year": 2004,
+      "venue": "Cryptographic Hardware and Embedded Systems - CHES 2004",
+      "publisher": "Springer Science+Business Media",
+      "pages": "16-29",
+      "officialSource": "https://doi.org/10.1007/978-3-540-28632-5_2",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-28632-5_2",
+      "catalogId": "CL13869",
+      "citation": "Eric Brier, Christophe Clavier, Francis Olivier. Correlation Power Analysis with a Leakage Model. Cryptographic Hardware and Embedded Systems — CHES 2004, 2004, pp. 16-29.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/3-540-48405-1_26",
+      "title": "Towards Sound Approaches to Counteract Power-Analysis Attacks",
+      "authors": [
+        "Suresh T. Chari",
+        "Charanjit S. Jutla",
+        "Josyula R. Rao",
+        "Pankaj Rohatgi"
+      ],
+      "year": 1999,
+      "venue": "Advances in Cryptology — CRYPTO ’99",
+      "publisher": "Springer Science+Business Media",
+      "pages": "398-412",
+      "officialSource": "https://doi.org/10.1007/3-540-48405-1_26",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48405-1_26",
+      "catalogId": "CM700",
+      "citation": "Suresh Chari, Charanjit S. Jutla, Josyula R. Rao, Pankaj Rohatgi. Towards Sound Approaches to Counteract Power-Analysis Attacks. Advances in Cryptology — CRYPTO ’99, 1999, pp. 398-412.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/3-540-44499-8_19",
+      "title": "Using Second-Order Power Analysis to Attack DPA Resistant Software",
+      "authors": [
+        "Thomas S. Messerges"
+      ],
+      "year": 2000,
+      "venue": "Cryptographic Hardware and Embedded Systems — CHES 2000",
+      "publisher": "Springer Science+Business Media",
+      "pages": "238-251",
+      "officialSource": "https://doi.org/10.1007/3-540-44499-8_19",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-44499-8_19",
+      "catalogId": "CL13171",
+      "citation": "Thomas S. Messerges. Using Second-Order Power Analysis to Attack DPA Resistant Software. Cryptographic Hardware and Embedded Systems — CHES 2000, 2000, pp. 238-251.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/tc.2009.15",
+      "title": "Statistical Analysis of Second Order Differential Power Analysis",
+      "authors": [
+        "Emmanuel Prouff",
+        "Matthieu Rivain",
+        "Régis Bevan"
+      ],
+      "year": 2009,
+      "venue": "IEEE Transactions on Computers",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "pages": "799-811",
+      "officialSource": "https://doi.org/10.1109/tc.2009.15",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tc.2009.15",
+      "catalogId": "EP2010-0646",
+      "citation": "Emmanuel Prouff, Matthieu Rivain, Régis Bévan. Statistical Analysis of Second Order Differential Power Analysis. IEEE Transactions on Computers 58(6), 2009, pp. 799-811.",
+      "checkedUtc": "2026-12-23",
+      "note": "Catalog row EP2010-0646 gives the year 2010 (the ePrint 2010/646 posting); OpenAlex gives 2009 (volume 58, issue 6), the year cited. Title, first author and DOI match the catalog row. The catalog was not edited."
+    },
+    {
+      "doi": "10.1007/11545262_12",
+      "title": "Successfully Attacking Masked AES Hardware Implementations",
+      "authors": [
+        "Stefan Mangard",
+        "Norbert Pramstaller",
+        "Elisabeth Oswald"
+      ],
+      "year": 2005,
+      "venue": "Cryptographic Hardware and Embedded Systems – CHES 2005",
+      "publisher": "Springer Science+Business Media",
+      "pages": "157-171",
+      "officialSource": "https://doi.org/10.1007/11545262_12",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11545262_12",
+      "catalogId": "CL14773",
+      "citation": "Stefan Mangard, Norbert Pramstaller, Elisabeth Oswald. Successfully Attacking Masked AES Hardware Implementations. Cryptographic Hardware and Embedded Systems — CHES 2005, 2005, pp. 157-171.",
+      "checkedUtc": "2026-12-23",
+      "note": "Catalog row CL14773 gives no year or authors; its venue (CHES 2005) names the same year as OpenAlex. Title and DOI match the catalog row."
     }
   ]
 }

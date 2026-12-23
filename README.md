@@ -280,21 +280,6 @@ npm run test:claims    # the claims suite: does the page tell the truth? Also th
 npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
 
-## Related Demos
-
-- **[Power Trace](https://github.com/systemslibrarian/crypto-lab-power-trace)** — the
-  unprotected side of this story, and the origin of the CPA/DPA machinery reused here.
-  Start there if correlation power analysis is new to you.
-- **[Timing Side-Channel](https://github.com/systemslibrarian/crypto-lab-timing-sidechannel)**
-  and **[Timing Oracle](https://github.com/systemslibrarian/crypto-lab-timing-oracle)** —
-  the other classical channel, and a countermeasure (constant-time compare) taught as part
-  of the fix rather than as the subject.
-- **[Nonce Guard](https://github.com/systemslibrarian/crypto-lab-nonce-guard)** — another
-  countermeasure under load, and another lab where the failure is about randomness rather
-  than about the primitive.
-- **[Entropy Collapse](https://github.com/systemslibrarian/crypto-lab-entropy-collapse)** —
-  what else breaks when the random numbers stop being random.
-
 ## Build & Verify
 
 Vite + TypeScript, no runtime dependencies, static to GitHub Pages.
@@ -376,9 +361,29 @@ than taking the algebra on trust.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Differential power analysis.** Paul C. Kocher, Joshua Jaffe, Benjamin Jun, Pankaj Rohatgi. Introduction to differential power analysis. Journal of Cryptographic Engineering 1(1), 2011, pp. 5-27. [doi:10.1007/s13389-011-0006-y](https://doi.org/10.1007/s13389-011-0006-y). Explains how a device's power consumption reveals the data it processes and how differential power analysis extracts secret keys from such measurements; the single-bit difference-of-means test of Act 4 and of the Challenge's frozen-mask exercise is this kind of attack.
+- **Correlation power analysis.** Eric Brier, Christophe Clavier, Francis Olivier. Correlation Power Analysis with a Leakage Model. Cryptographic Hardware and Embedded Systems — CHES 2004, 2004, pp. 16-29. [doi:10.1007/978-3-540-28632-5_2](https://doi.org/10.1007/978-3-540-28632-5_2). The paper behind the lab's Pearson-correlation attack against a leakage model of a key-dependent intermediate: the key recovery of Act 1, and the first-order attack that masking leaves blind in Act 2.
+- **Masking as a power-analysis countermeasure.** Suresh Chari, Charanjit S. Jutla, Josyula R. Rao, Pankaj Rohatgi. Towards Sound Approaches to Counteract Power-Analysis Attacks. Advances in Cryptology — CRYPTO ’99, 1999, pp. 398-412. [doi:10.1007/3-540-48405-1_26](https://doi.org/10.1007/3-540-48405-1_26). Studies splitting secret values into random shares as a countermeasure to power analysis, and the higher-order attacks against such sharing: the theory behind this lab's two-share masking and the second-order attack of Act 3.
 - **Private-circuit countermeasure construction.** Yuval Ishai, Amit Sahai, David Wagner. Private Circuits: Securing Hardware against Probing Attacks. Advances in Cryptology — CRYPTO 2003, 2003, pp. 463-481. [doi:10.1007/978-3-540-45146-4_27](https://doi.org/10.1007/978-3-540-45146-4_27). The original ISW countermeasure and circuit-protection reference.
+- **Second-order power analysis.** Thomas S. Messerges. Using Second-Order Power Analysis to Attack DPA Resistant Software. Cryptographic Hardware and Embedded Systems — CHES 2000, 2000, pp. 238-251. [doi:10.1007/3-540-44499-8_19](https://doi.org/10.1007/3-540-44499-8_19). Attacks software that is protected against first-order DPA by combining two power samples of one execution, the kind of second-order attack that Act 3 runs and the fresh-mask exercise of the Challenge asks for.
+- **Statistical analysis of second-order DPA.** Emmanuel Prouff, Matthieu Rivain, Régis Bévan. Statistical Analysis of Second Order Differential Power Analysis. IEEE Transactions on Computers 58(6), 2009, pp. 799-811. [doi:10.1109/tc.2009.15](https://doi.org/10.1109/tc.2009.15). Compares ways of combining two leakage samples against first-order masking and argues that, for Hamming-weight leakage with Gaussian noise, an improved product combining is the most efficient; the lab takes the centred product of Act 3 and its -(1/2)(HW(v) - 4) identity from this analysis.
+- **Attacks on masked AES hardware.** Stefan Mangard, Norbert Pramstaller, Elisabeth Oswald. Successfully Attacking Masked AES Hardware Implementations. Cryptographic Hardware and Embedded Systems — CHES 2005, 2005, pp. 157-171. [doi:10.1007/11545262_12](https://doi.org/10.1007/11545262_12). Reports successful attacks on masked AES implemented in hardware: the setting of the Scope tab's warning that a masked circuit can still leak, where glitches are named but not simulated.
 - **AES specification.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining block-cipher standard for the masked computation.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Power Trace](https://systemslibrarian.github.io/crypto-lab-power-trace/)
+- [Timing Side-Channel](https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/)
+- [Timing Oracle](https://systemslibrarian.github.io/crypto-lab-timing-oracle/)
+- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
+- [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/)
+
+<!-- END GENERATED RELATED DEMOS -->
