@@ -16,12 +16,12 @@
     "note": "The paper behind the lab's Pearson-correlation attack against a leakage model of a key-dependent intermediate: the key recovery of Act 1, and the first-order attack that masking leaves blind in Act 2."
   },
   {
-    "label": "Masking as a power-analysis countermeasure",
+    "label": "Countermeasures to power analysis",
     "citation": "Suresh Chari, Charanjit S. Jutla, Josyula R. Rao, Pankaj Rohatgi. Towards Sound Approaches to Counteract Power-Analysis Attacks. Advances in Cryptology — CRYPTO ’99, 1999, pp. 398-412.",
     "doi": "10.1007/3-540-48405-1_26",
     "catalogId": "CM700",
     "checkedUtc": "2026-12-23",
-    "note": "Studies splitting secret values into random shares as a countermeasure to power analysis, and the higher-order attacks against such sharing: the theory behind this lab's two-share masking and the second-order attack of Act 3."
+    "note": "A CRYPTO '99 paper on sound countermeasures to power-analysis attacks, which this lab cites, with Messerges 2000, as a source of the centred-product second-order combination that Act 3 runs against its two-share masking."
   },
   {
     "doi": "10.1007/978-3-540-45146-4_27",
@@ -45,7 +45,7 @@
     "doi": "10.1109/tc.2009.15",
     "catalogId": "EP2010-0646",
     "checkedUtc": "2026-12-23",
-    "note": "Compares ways of combining two leakage samples against first-order masking and argues that, for Hamming-weight leakage with Gaussian noise, an improved product combining is the most efficient; the lab takes the centred product of Act 3 and its -(1/2)(HW(v) - 4) identity from this analysis."
+    "note": "Compares ways of combining two leakage samples against first-order masking and argues that, for Hamming-weight leakage with Gaussian noise, an improved product combining is more efficient than the other combining techniques; the centred product of Act 3 is a product combining of this kind."
   },
   {
     "label": "Attacks on masked AES hardware",
