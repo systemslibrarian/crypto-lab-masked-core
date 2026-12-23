@@ -351,12 +351,6 @@ raw running sums, so the exact curve comes out of a single pass. `secondOrder.te
 checks that against a direct two-pass implementation at six different prefix lengths rather
 than taking the algebra on trust.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -387,3 +381,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

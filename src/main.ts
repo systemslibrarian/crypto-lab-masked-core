@@ -1,8 +1,10 @@
 /**
  * Masked Core — mount point.
  *
- * The standardised hero, the persistent leakage-model banner, the tab shell and
- * the scripture footer. Panels render LAZILY on first activation: a tab that has
+ * The standardised hero, the exhibit strip (the tab list), the panels and the
+ * persistent leakage-model banner at the end of <main>. The scripture footer is
+ * static in index.html, after Further reading and Related demos. Panels render
+ * LAZILY on first activation: a tab that has
  * never been opened is not in the DOM at all, which keeps first paint cheap and
  * means a renderer that threw would leave a visibly empty region rather than a
  * plausible-looking wrong one.
@@ -107,24 +109,30 @@ function modelBanner(): HTMLElement {
 }
 
 function mount(app: HTMLElement): void {
-  const tablist = el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Exhibits' });
+  const tablist = el('div', { class: 'exhibit-strip', role: 'tablist', 'aria-label': 'Exhibits' });
   const panels = el('div');
   const buttons: HTMLButtonElement[] = [];
   const containers: HTMLElement[] = [];
   const rendered = new Set<string>();
 
   TABS.forEach((tab, i) => {
-    const btn = el('button', {
-      type: 'button',
-      class: 'tab-btn',
-      role: 'tab',
-      id: `tab-${tab.id}`,
-      'aria-controls': `panel-${tab.id}`,
-      'aria-selected': i === 0 ? 'true' : 'false',
-      tabindex: i === 0 ? '0' : '-1',
-    });
-    if (tab.act) btn.appendChild(el('span', { class: 'tab-act', text: tab.act }));
-    btn.appendChild(el('span', { text: tab.label }));
+    // The number (and the act, where an exhibit stages one) sits above the title and is hidden
+    // from assistive technology, so each tab is named by its title alone.
+    const num = String(i + 1).padStart(2, '0');
+    const btn = el(
+      'button',
+      {
+        type: 'button',
+        class: 'exhibit-strip-item',
+        role: 'tab',
+        id: `tab-${tab.id}`,
+        'aria-controls': `panel-${tab.id}`,
+        'aria-selected': i === 0 ? 'true' : 'false',
+        tabindex: i === 0 ? '0' : '-1',
+      },
+      el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: tab.act ? `${num} · ${tab.act}` : num }),
+      tab.label
+    );
 
     const panel = el('div', {
       class: 'panel',
@@ -182,7 +190,11 @@ function mount(app: HTMLElement): void {
   }
 
   buttons.forEach((btn, i) => {
-    btn.addEventListener('click', () => activateByHand(i));
+    btn.addEventListener('click', () => {
+      activateByHand(i);
+      // The panel's top comes to rest just under the sticky top bar (its scroll-margin-top).
+      containers[i].scrollIntoView({ block: 'start' });
+    });
     // Arrow-key roving focus is what makes a tablist a tablist rather than a
     // row of buttons that happens to carry the roles.
     btn.addEventListener('keydown', (e) => {
@@ -199,21 +211,10 @@ function mount(app: HTMLElement): void {
     });
   });
 
-  replace(app, hero(), challengeCallout(), modelBanner(), el('main', {}, tablist, panels));
+  // The leakage model closes <main>: outside every tab panel, so it stays on the page whichever exhibit is open.
+  replace(app, hero(), challengeCallout(), el('main', {}, tablist, panels, modelBanner()));
   if (!openChallengeFromHash()) activate(0);
   window.addEventListener('hashchange', openChallengeFromHash);
-
-  const footer = el(
-    'footer',
-    { class: 'scripture-footer' },
-    el('p', {
-      text:
-        'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
-    })
-  );
-  // The footer closes the page: it goes after the Further reading and Related demos blocks that
-  // scripts/reading-sync.mjs writes into index.html after #app.
-  (document.querySelector('.related-demos') ?? app).insertAdjacentElement('afterend', footer);
 }
 
 const app = document.getElementById('app');

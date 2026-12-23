@@ -78,7 +78,8 @@ test('a program that wins one exercise wins no game in the other', async ({ page
 test('Challenge is the last tab, keeps the program, and follows the address', async ({ page }) => {
   await page.goto('.');
   const tab = page.getByRole('tab', { name: 'Challenge', exact: true });
-  await expect(page.getByRole('tab').last()).toHaveText('Challenge');
+  // The strip prints the number 07 above the title, hidden from assistive technology, so the tab is named by its title alone.
+  await expect(page.getByRole('tab').last()).toHaveAccessibleName('Challenge');
   await expect(tab).toHaveAttribute('id', 'tab-challenge');
   await expect(tab).toHaveAttribute('aria-controls', 'panel-challenge');
   await expect(page.locator('#panel-challenge')).toHaveAttribute('aria-labelledby', 'tab-challenge');

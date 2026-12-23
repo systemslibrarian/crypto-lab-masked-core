@@ -82,10 +82,12 @@ body {
   line-height: 1.55;
 }
 
-#app {
+/* One column holds #app, Further reading, Related demos and the scripture footer, so the end
+   of the page has exactly the left and right edges of the exhibits above it. */
+.page-column {
   max-width: 78rem;
   margin: 0 auto;
-  padding: 0 clamp(0.9rem, 3vw, 2rem) 3rem;
+  padding: 0 clamp(0.9rem, 3vw, 2rem);
 }
 
 /* The Challenge tab holds a shared panel with its own stylesheet. The rules for plain elements
@@ -204,6 +206,12 @@ body {
   .cl-hero-why {
     max-width: 100%;
   }
+  /* In a column the 22rem basis would be a HEIGHT, leaving a gap under the
+     description; the stacked blocks take their content's height, as in the
+     model page. */
+  .cl-hero-main {
+    flex-basis: auto;
+  }
   .cl-hero-why {
     flex-basis: auto;
     width: auto;
@@ -221,7 +229,8 @@ body {
   border-radius: var(--radius);
   background: var(--surface);
   padding: 0.7rem 0.95rem;
-  margin: 0 0 1.25rem;
+  /* It closes <main>, under the open exhibit. */
+  margin: 1.25rem 0 0;
   font-size: 0.9rem;
   color: var(--text-dim);
 }
@@ -234,50 +243,63 @@ body {
   color: var(--text);
 }
 
-/* ── Tabs ─────────────────────────────────────────────────────────────────── */
+/* ── Exhibit strip (the tab list) ─────────────────────────────────────────── */
 
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 1.1rem;
+/* The strip. --strip-line is the cell boundary: --control-border, 4.96:1 against the page and
+   4.56:1 against a cell (WCAG 1.4.11). Each cell draws its own top and left line as a real
+   border, the edge this lab's non-text contrast gate measures; the list draws the right and
+   bottom edge, so every cell keeps a 3:1 edge. The generic `#app button` rules skip these cells. */
+.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-#app .tab-btn {
-  appearance: none;
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 0.5rem 0.8rem;
-  min-height: 2.4rem;
-  border: 1px solid var(--control-border);
-  border-radius: var(--radius);
-  background: var(--surface-2);
-  color: var(--text-dim);
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
-/* Only an UNSELECTED tab repaints on hover.
-   The generic `#app button:hover:not(:disabled)` rule outranks a plain
-   `[aria-selected]` selector on specificity, so hovering the SELECTED tab used
-   to replace its accent fill with --surface-3 while leaving --accent-ink text
-   on top: near-black on dark, which the gate caught as a contrast violation on
-   `#tab-construction > span`. The selected rule therefore names :hover
-   explicitly so it wins in both states. */
-#app .tab-btn:hover:not([aria-selected='true']) {
-  background: var(--surface-3);
-  color: var(--text);
-}
-#app .tab-btn[aria-selected='true'],
-#app .tab-btn[aria-selected='true']:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-#app .tab-btn .tab-act {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  margin-right: 0.35rem;
-  opacity: 1;
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 .panel {
@@ -285,6 +307,8 @@ body {
   border-radius: 14px;
   background: var(--surface);
   padding: clamp(0.9rem, 2.4vw, 1.4rem);
+  /* A click on a tab brings the panel's top to rest just under the sticky top bar. */
+  scroll-margin-top: 5rem;
 }
 
 /* ── Cards, grids, controls ───────────────────────────────────────────────── */
@@ -371,7 +395,7 @@ input[type='range'] {
   min-height: 2.4rem;
 }
 
-#app button:where(:not(#challenge *)) {
+#app button:where(:not(#challenge *, .exhibit-strip-item)) {
   appearance: none;
   font: inherit;
   font-size: 0.88rem;
@@ -384,11 +408,11 @@ input[type='range'] {
   color: var(--text);
   cursor: pointer;
 }
-#app button:hover:not(:disabled):where(:not(#challenge *)) {
+#app button:hover:not(:disabled):where(:not(#challenge *, .exhibit-strip-item)) {
   background: var(--surface-3);
   border-color: var(--accent);
 }
-#app button:disabled:where(:not(#challenge *)) {
+#app button:disabled:where(:not(#challenge *, .exhibit-strip-item)) {
   cursor: not-allowed;
   color: var(--text-muted);
   border-color: var(--border);
@@ -669,21 +693,6 @@ details .derivation {
   font-family: var(--mono);
 }
 
-/* ── Scripture footer ─────────────────────────────────────────────────────── */
-
-.scripture-footer {
-  max-width: 78rem;
-  margin: 2.5rem auto 0;
-  padding: 1.2rem clamp(0.9rem, 3vw, 2rem) 2rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 0.88rem;
-  text-align: center;
-}
-.scripture-footer p {
-  margin: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
@@ -746,25 +755,40 @@ details .derivation {
   font-variant-ligatures: none;
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ── The end of the page: Further reading, Related demos, the verse ──────── */
+
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+/* These blocks sit outside #app, so its link rule does not reach them. */
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
-.related-demos { box-sizing: border-box; width: calc(100% - 2rem); max-width: 1100px; margin: 0 auto 1.5rem; color: var(--text); }
-.related-demos h2 { margin: 0 0 0.5rem; }
-.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.related-demos a { display: inline-block; padding: 0.4rem 0.75rem; border: 1px solid var(--control-border); border-radius: 999px; color: var(--accent); text-decoration: none; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+/* A pill is drawn as a control, so its edge is --control-border (3:1), as the header rules ask. */
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
 .related-demos a:hover,
 .related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
