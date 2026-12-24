@@ -54,11 +54,14 @@ One call may ask for 10 to 2,000 traces, and one game may record 4,000 traces in
 
 Return two bytes: key byte 0, then key byte 1. For example, `bytes([43, 126])`. You win a game
 only when both are right. Every game draws a new key and a new frozen mask. A program that guesses
-wins 1 game in 65,536. On the page, a program may use 4 seconds for one game. The kit has no
-time limit.
+wins 1 game in 65,536.
 
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games. To run a program in the other exercise, name it:
+
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
 
 ```sh
 python3 run_game.py starters/frozen_mask.py --exercise fresh-mask
@@ -70,6 +73,7 @@ python3 run_game.py starters/frozen_mask.py --exercise fresh-mask
 - `solutions/`: one worked answer for each exercise. Try it yourself first.
 - `oracle.py`: the simulated chip and the rules of the game.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: small helper functions. You do not need to read it.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.

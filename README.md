@@ -284,7 +284,7 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 
 Vite + TypeScript, no runtime dependencies, static to GitHub Pages.
 
-**Unit suite — 155 tests across 13 files (`npm test`), all passing.** `npm test` first runs 14
+**Unit suite — 155 tests across 13 files (`npm test`), all passing.** `npm test` first runs 21
 tests of the Python kit.
 
 | File | What it proves |
